@@ -4,16 +4,16 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\AboutStudia;
+use App\Models\AboutStudio;
 
-class AboutStudiaSeeder extends Seeder
+class AboutStudioSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        AboutStudia::create([
+        AboutStudio::create([
             'title' => 'О студии',
             'subtitle' => 'Дизайн интерьеров и архитектурное проектирование',
             'text_1' => 'Студия дизайна интерьеров и архитектурного проектирования, основанная в 2010 году, 
@@ -25,6 +25,6 @@ class AboutStudiaSeeder extends Seeder
             чтобы понять их потребности и создать пространство, которое будет отражать их индивидуальность.',
         ]);
 
-        $this->command->info('AboutStudia seeded successfully!');
+        $this->command->info('AboutStudio seeded successfully!');
     }
 }

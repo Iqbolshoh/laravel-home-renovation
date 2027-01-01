@@ -1021,7 +1021,7 @@
                         style="top: 125px; left: 180.5px; width: 474px; height: auto;">
                         <div class="tn-atom__sbs-anim-wrapper" id="sbs-645331714-1695915153549">
                             <div class="tn-atom" field="tn_text_1695915153549" style="line-height: 98px;">
-                                {{ $aboutStudia->title }}
+                                {{ $aboutStudio->title }}
                             </div>
                         </div>
                     </div>
@@ -1037,7 +1037,7 @@
                         data-fields="top,left,width,height,container,axisx,axisy,widthunits,leftunits,topunits"
                         style="top: 370px; left: 883.5px; width: 456px; height: auto;">
                         <div class="tn-atom" field="tn_text_1695798525868" style="line-height: 24px;">
-                            {!! $aboutStudia->text_2 !!}
+                            {!! $aboutStudio->text_2 !!}
                         </div>
                     </div>
                     <div class="t396__elem tn-elem tn-elem__6453317141695798525872" data-elem-id="1695798525872"
@@ -1052,7 +1052,7 @@
                         data-fields="top,left,width,height,container,axisx,axisy,widthunits,leftunits,topunits"
                         style="top: 370px; left: 180.5px; width: 460px; height: auto;">
                         <div class="tn-atom" field="tn_text_1695798525872" style="line-height: 24px;">
-                            {!! $aboutStudia->text_1 !!}
+                            {!! $aboutStudio->text_1 !!}
                         </div>
                     </div>
                     <div class="t396__elem tn-elem tn-elem__6453317141695798525874" data-elem-id="1695798525874"
@@ -1067,7 +1067,7 @@
                         data-fields="top,left,width,height,container,axisx,axisy,widthunits,leftunits,topunits"
                         style="top: 288px; left: 180.5px; width: 1141px; height: auto;">
                         <div class="tn-atom" field="tn_text_1695798525874" style="line-height: 44px;">
-                            {{ $aboutStudia->subtitle }}
+                            {{ $aboutStudio->subtitle }}
                         </div>
                     </div>
                     <div class="t396__elem tn-elem tn-elem__6453317141695915153560" data-elem-id="1695915153560"
@@ -3077,7 +3077,7 @@
 
         <footer id="minimal-white-footer">
             <div class="footer-container">
-                <!-- О компании -->
+                <!-- About the company -->
                 <div class="footer-section">
                     <a href="{{ config('app.url') }}">
                         <h3>{{ config('app.name') }}</h3>
@@ -3085,7 +3085,7 @@
                     <p>Мы создаём инновационные решения для вашего бизнеса и повседневной жизни.</p>
                 </div>
 
-                <!-- Навигация -->
+                <!-- Navigation -->
                 <div class="footer-section">
                     <h3 style="color: white;">Навигация</h3>
                     <a href="/">Главная</a>
@@ -3095,7 +3095,7 @@
                     <a href="#contacts">Контакты</a>
                 </div>
 
-                <!-- Контакты -->
+                <!-- Contacts -->
                 <div class="footer-section">
                     <h3 style="color: white;">Контакты</h3>
                     @foreach ($contacts as $contact)
@@ -3109,7 +3109,7 @@
                     @endforeach
                 </div>
 
-                <!-- Социальные сети -->
+                <!-- Social links -->
                 <div class="footer-section">
                     <h3 style="color: white;">Следите за нами</h3>
                     <div class="social-icons">

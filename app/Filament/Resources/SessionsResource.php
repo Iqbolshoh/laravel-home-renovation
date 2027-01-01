@@ -61,7 +61,7 @@ class SessionsResource extends Resource
                         }
 
                         DB::table('sessions')->where('id', $record->id)->delete();
-                        Log::info("Session ID [{$record->id}] удалена.");
+                        Log::info("Session ID [{$record->id}] deleted.");
                     }),
             ]);
     }

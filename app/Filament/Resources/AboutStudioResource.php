@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\AboutStudiaResource\Pages;
-use App\Models\AboutStudia;
+use App\Filament\Resources\AboutStudioResource\Pages;
+use App\Models\AboutStudio;
 use Filament\Forms;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Form;
@@ -11,9 +11,9 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 
-class AboutStudiaResource extends Resource
+class AboutStudioResource extends Resource
 {
-    protected static ?string $model = AboutStudia::class;
+    protected static ?string $model = AboutStudio::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-building-office';
     protected static ?string $navigationGroup = 'Главное';
@@ -24,7 +24,7 @@ class AboutStudiaResource extends Resource
 
     public static function canAccess(): bool
     {
-        return auth()->user()?->can('about-studia.view') ?? false;
+        return auth()->user()?->can('about-studio.view') ?? false;
     }
 
     public static function form(Form $form): Form
@@ -35,27 +35,27 @@ class AboutStudiaResource extends Resource
                     ->label('Заголовок')
                     ->required()
                     ->maxLength(255)
-                    ->disabled(fn() => !auth()->user()?->can('about-studia.edit')),
+                    ->disabled(fn() => !auth()->user()?->can('about-studio.edit')),
 
                 Forms\Components\TextInput::make('subtitle')
                     ->label('Подзаголовок')
                     ->required()
                     ->maxLength(255)
-                    ->disabled(fn() => !auth()->user()?->can('about-studia.edit')),
+                    ->disabled(fn() => !auth()->user()?->can('about-studio.edit')),
 
                 RichEditor::make('text_1')
                     ->label('Текст 1')
                     ->required()
                     ->disableToolbarButtons(['attachFiles'])
                     ->maxLength(65535)
-                    ->disabled(fn() => !auth()->user()?->can('about-studia.edit')),
+                    ->disabled(fn() => !auth()->user()?->can('about-studio.edit')),
 
                 RichEditor::make('text_2')
                     ->label('Текст 2')
                     ->required()
                     ->disableToolbarButtons(['attachFiles'])
                     ->maxLength(65535)
-                    ->disabled(fn() => !auth()->user()?->can('about-studia.edit')),
+                    ->disabled(fn() => !auth()->user()?->can('about-studio.edit')),
             ]);
     }
 
@@ -68,15 +68,15 @@ class AboutStudiaResource extends Resource
                 Tables\Columns\TextColumn::make('updated_at')->label('Обновлён')->dateTime('d.m.Y H:i')->since(),
             ])
             ->actions([
-                Tables\Actions\EditAction::make()->label('Редактировать')->visible(fn() => auth()->user()?->can('about-studia.edit')),
+                Tables\Actions\EditAction::make()->label('Редактировать')->visible(fn() => auth()->user()?->can('about-studio.edit')),
             ]);
     }
 
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListAboutStudias::route('/'),
-            'edit' => Pages\EditAboutStudia::route('/{record}/edit'),
+            'index' => Pages\ListAboutStudios::route('/'),
+            'edit' => Pages\EditAboutStudio::route('/{record}/edit'),
         ];
     }
 }

@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Http\Request;
-use App\Models\AboutStudia;
+use App\Models\AboutStudio;
 use App\Models\About;
 use App\Models\HowWeWork;
 use App\Models\Advantage;
@@ -16,7 +16,7 @@ class HomeController extends Controller
     public function index()
     {
         $about = About::first();
-        $aboutStudia = AboutStudia::first();
+        $aboutStudio = AboutStudio::first();
         $howWeWork = HowWeWork::all();
         $advantages = Advantage::all();
         $tariffs = Tariff::all();
@@ -26,6 +26,6 @@ class HomeController extends Controller
                 $query->limit(3);
             }
         ])->limit(2)->get();
-        return view('home', compact('about', 'aboutStudia', 'howWeWork', 'advantages', 'tariffs', 'contacts', 'projects'));
+        return view('home', compact('about', 'aboutStudio', 'howWeWork', 'advantages', 'tariffs', 'contacts', 'projects'));
     }
 }

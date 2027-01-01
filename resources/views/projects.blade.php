@@ -1356,7 +1356,7 @@
 
         <footer id="minimal-white-footer">
             <div class="footer-container">
-                <!-- О компании -->
+                <!-- About the company -->
                 <div class="footer-section">
                     <a href="{{ config('app.url') }}">
                         <h3>{{ config('app.name') }}</h3>
@@ -1364,7 +1364,7 @@
                     <p>Мы создаём инновационные решения для вашего бизнеса и повседневной жизни.</p>
                 </div>
 
-                <!-- Навигация -->
+                <!-- Navigation -->
                 <div class="footer-section">
                     <h3 style="color: white;">Навигация</h3>
                     <a href="/">Главная</a>
@@ -1374,7 +1374,7 @@
                     <a href="#contacts">Контакты</a>
                 </div>
 
-                <!-- Контакты -->
+                <!-- Contacts -->
                 <div class="footer-section">
                     <h3 style="color: white;">Контакты</h3>
                     @foreach ($contacts as $contact)
@@ -1388,7 +1388,7 @@
                     @endforeach
                 </div>
 
-                <!-- Социальные сети -->
+                <!-- Social links -->
                 <div class="footer-section">
                     <h3 style="color: white;">Следите за нами</h3>
                     <div class="social-icons">

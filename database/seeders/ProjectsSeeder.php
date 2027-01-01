@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class ProjectsSeeder extends Seeder
 {
     /**
-     * Запуск сидера базы данных.
+     * Run the database seeds.
      */
     public function run(): void
     {
