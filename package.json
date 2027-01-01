@@ -1,4 +1,5 @@
 {
+    "name": "laravel-home-renovation",
     "private": true,
     "type": "module",
     "scripts": {
