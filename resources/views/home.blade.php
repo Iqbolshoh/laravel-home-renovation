@@ -916,7 +916,7 @@
                         style="top: 282px; left: 180.5px; width: 612px; height: auto;">
                         <div class="tn-atom" field="tn_text_1695798194421"
                             style="line-height: 10px; font-size: 24px; font-weight: 400; text-transform: none;">
-                            {!! $about->bio !!}
+                            {!! $about?->bio !!}
                         </div>
                     </div>
                     <div class="t396__elem tn-elem tn-elem__6453292571695798194496" data-elem-id="1695798194496"
@@ -931,9 +931,9 @@
                         data-field-height-res-960-value="398" data-field-width-res-960-value="319"
                         data-fields="width,height,top,left,container,axisx,axisy,widthunits,heightunits,leftunits,topunits"
                         style="width: 360px; left: 980.5px; top: 282px; height: 448px;">
-                        <div class="tn-atom t-bgimg loaded" data-original="{{ asset('storage/' . $about->image) }}"
+                        <div class="tn-atom t-bgimg loaded" data-original="{{ asset('storage/' . $about?->image) }}"
                             aria-label="" role="img"
-                            style="background-image: url(&quot;{{ asset('storage/' . $about->image) }} &quot;);">
+                            style="background-image: url(&quot;{{ asset('storage/' . $about?->image) }} &quot;);">
                         </div>
                     </div>
                 </div>
@@ -1021,7 +1021,7 @@
                         style="top: 125px; left: 180.5px; width: 474px; height: auto;">
                         <div class="tn-atom__sbs-anim-wrapper" id="sbs-645331714-1695915153549">
                             <div class="tn-atom" field="tn_text_1695915153549" style="line-height: 98px;">
-                                {{ $aboutStudio->title }}
+                                {{ $aboutStudio?->title }}
                             </div>
                         </div>
                     </div>
@@ -1037,7 +1037,7 @@
                         data-fields="top,left,width,height,container,axisx,axisy,widthunits,leftunits,topunits"
                         style="top: 370px; left: 883.5px; width: 456px; height: auto;">
                         <div class="tn-atom" field="tn_text_1695798525868" style="line-height: 24px;">
-                            {!! $aboutStudio->text_2 !!}
+                            {!! $aboutStudio?->text_2 !!}
                         </div>
                     </div>
                     <div class="t396__elem tn-elem tn-elem__6453317141695798525872" data-elem-id="1695798525872"
@@ -1052,7 +1052,7 @@
                         data-fields="top,left,width,height,container,axisx,axisy,widthunits,leftunits,topunits"
                         style="top: 370px; left: 180.5px; width: 460px; height: auto;">
                         <div class="tn-atom" field="tn_text_1695798525872" style="line-height: 24px;">
-                            {!! $aboutStudio->text_1 !!}
+                            {!! $aboutStudio?->text_1 !!}
                         </div>
                     </div>
                     <div class="t396__elem tn-elem tn-elem__6453317141695798525874" data-elem-id="1695798525874"
@@ -1067,7 +1067,7 @@
                         data-fields="top,left,width,height,container,axisx,axisy,widthunits,leftunits,topunits"
                         style="top: 288px; left: 180.5px; width: 1141px; height: auto;">
                         <div class="tn-atom" field="tn_text_1695798525874" style="line-height: 44px;">
-                            {{ $aboutStudio->subtitle }}
+                            {{ $aboutStudio?->subtitle }}
                         </div>
                     </div>
                     <div class="t396__elem tn-elem tn-elem__6453317141695915153560" data-elem-id="1695915153560"
@@ -3252,7 +3252,7 @@
                                         try {
                                             let c = await fetch("{{ route('consultation.send') }}", {
                                                 method: "POST",
-                                                headers: { "X-CSRF-TOKEN": o },
+                                                headers: { "X-CSRF-TOKEN": o, Accept: "application/json" },
                                                 body: i
                                             }),
                                                 d = await c.json();

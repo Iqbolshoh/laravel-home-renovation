@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Concerns\AuthorizesWithPermissions;
 use App\Filament\Resources\ProjectResource\Pages;
 use App\Models\Project;
 use Filament\Forms;
@@ -21,9 +22,11 @@ class ProjectResource extends Resource
     protected static ?string $pluralModelLabel = 'Проекты';
     protected static ?string $modelLabel = 'Проект';
 
-    public static function canAccess(): bool
+    use AuthorizesWithPermissions;
+
+    protected static function permissionPrefix(): string
     {
-        return auth()->user()?->can('project.view') ?? false;
+        return 'project';
     }
 
     public static function form(Form $form): Form

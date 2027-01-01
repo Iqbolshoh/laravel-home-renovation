@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Concerns\AuthorizesWithPermissions;
 use App\Filament\Resources\TelegramBotUserResource\Pages;
 use App\Models\TelegramBotUser;
 use Filament\Forms;
@@ -21,9 +22,11 @@ class TelegramBotUserResource extends Resource
     protected static ?string $pluralModelLabel = 'Уведомления';
     protected static ?string $modelLabel = 'Уведомления';
 
-    public static function canAccess(): bool
+    use AuthorizesWithPermissions;
+
+    protected static function permissionPrefix(): string
     {
-        return auth()->user()?->can('telegram-bot.view') ?? false;
+        return 'telegram-bot';
     }
 
     public static function form(Form $form): Form

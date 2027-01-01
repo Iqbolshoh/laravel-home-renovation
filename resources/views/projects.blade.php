@@ -775,9 +775,8 @@
                         data-field-left-res-960-value="120" data-field-width-res-960-value="361"
                         data-fields="top,left,width,height,container,axisx,axisy,widthunits,leftunits,topunits"
                         style="top: 619px; left: 180px; width: 446px; height: auto;">
-                        <div class="tn-atom" field="tn_text_1695797803912" style="line-height: 29px;">Мы делаем сайты,
-                            которые
-                            помогают бизнесу расти. Вот наши проекты, которые мы сделали для
+                        <div class="tn-atom" field="tn_text_1695797803912" style="line-height: 29px;">Мы создаём стильные и удобные
+                            интерьеры под ключ. Вот проекты, которые мы сделали для
                             наших клиентов.</div>
                     </div>
                     <div class="t396__elem tn-elem tn-elem__6617306041695797803957" data-elem-id="1695797803957"
@@ -1532,7 +1531,7 @@
                                         try {
                                             let c = await fetch("{{ route('consultation.send') }}", {
                                                 method: "POST",
-                                                headers: { "X-CSRF-TOKEN": o },
+                                                headers: { "X-CSRF-TOKEN": o, Accept: "application/json" },
                                                 body: i
                                             }),
                                                 d = await c.json();

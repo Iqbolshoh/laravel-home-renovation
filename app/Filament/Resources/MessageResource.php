@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Concerns\AuthorizesWithPermissions;
 use App\Filament\Resources\MessageResource\Pages;
 use App\Models\Message;
 use Filament\Forms;
@@ -25,9 +26,11 @@ class MessageResource extends Resource
     protected static ?string $pluralModelLabel = 'Сообщения';
     protected static ?string $modelLabel = 'Сообщение';
 
-    public static function canAccess(): bool
+    use AuthorizesWithPermissions;
+
+    protected static function permissionPrefix(): string
     {
-        return auth()->user()?->can('message.view') ?? false;
+        return 'message';
     }
 
     public static function form(Form $form): Form
@@ -102,7 +105,7 @@ class MessageResource extends Resource
                     })
                     ->visible(fn(Message $record) => $record->status !== 'read' && auth()->user()?->can('message.read')),
 
-                Tables\Actions\ViewAction::make()->label('Просмотреть')->visible(fn() => auth()->user()?->can('message.edit')),
+                Tables\Actions\ViewAction::make()->label('Просмотреть')->visible(fn() => auth()->user()?->can('message.view')),
                 Tables\Actions\DeleteAction::make()->label('Удалить')->visible(fn() => auth()->user()?->can('message.delete')),
             ])
             ->bulkActions([

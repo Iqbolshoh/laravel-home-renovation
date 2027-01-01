@@ -3,13 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Message;
-use App\Models\TelegramBotUser;
+use App\Services\TelegramNotifier;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
 
 class MessageController extends Controller
 {
-    public function send(Request $request)
+    public function send(Request $request, TelegramNotifier $telegram)
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -22,28 +21,21 @@ class MessageController extends Controller
 
         Message::create($validated);
 
-        $botToken = config('services.telegram.bot_token');
-        $url = config('app.url') . "/admin/messages/";
+        $e = fn(string $key) => TelegramNotifier::escape($validated[$key]);
+        $url = TelegramNotifier::escape(rtrim(config('app.url'), '/') . '/admin/messages');
 
-        $text = "📨 <b>Новое сообщение получено!</b>\n\n"
-            . "👤 <b>Имя:</b> {$validated['name']}\n"
-            . "📱 <b>Номер:</b> {$validated['number']}\n"
-            . "📧 <b>Email:</b> {$validated['email']}\n"
-            . "📝 <b>Сообщение:</b> {$validated['message']}\n"
-            . "🔗 <b>Открыть:</b> <a href=\"{$url}\">Перейти к сообщению</a>";
-
-        $adminUsers = TelegramBotUser::pluck('chat_id');
-        foreach ($adminUsers as $chatId) {
-            Http::withOptions(['verify' => false])->post("https://api.telegram.org/bot{$botToken}/sendMessage", [
-                'chat_id' => $chatId,
-                'text' => $text,
-                'parse_mode' => 'HTML',
-            ]);
-        }
+        $telegram->notifyAdmins(
+            "📨 <b>Новое сообщение получено!</b>\n\n"
+            . "👤 <b>Имя:</b> {$e('name')}\n"
+            . "📱 <b>Номер:</b> {$e('number')}\n"
+            . "📧 <b>Email:</b> {$e('email')}\n"
+            . "📝 <b>Сообщение:</b> {$e('message')}\n"
+            . "🔗 <b>Открыть:</b> <a href=\"{$url}\">Перейти к сообщению</a>"
+        );
 
         return response()->json([
             'success' => true,
-            'message' => 'Форма успешно отправлена! 😊'
-        ], 200);
+            'message' => 'Форма успешно отправлена! 😊',
+        ]);
     }
 }

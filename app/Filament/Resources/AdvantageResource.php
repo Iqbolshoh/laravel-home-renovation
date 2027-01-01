@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Concerns\AuthorizesWithPermissions;
 use App\Filament\Resources\AdvantageResource\Pages;
 use App\Filament\Resources\AdvantageResource\RelationManagers;
 use App\Models\Advantage;
@@ -24,9 +25,11 @@ class AdvantageResource extends Resource
     protected static ?string $modelLabel = 'Преимущество';
     protected static ?string $pluralModelLabel = 'Преимущества';
 
-    public static function canAccess(): bool
+    use AuthorizesWithPermissions;
+
+    protected static function permissionPrefix(): string
     {
-        return auth()->user()?->can('advantage.view') ?? false;
+        return 'advantage';
     }
 
     public static function form(Forms\Form $form): Forms\Form

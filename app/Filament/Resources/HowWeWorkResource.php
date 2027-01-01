@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Concerns\AuthorizesWithPermissions;
 use App\Filament\Resources\HowWeWorkResource\Pages;
 use App\Models\HowWeWork;
 use Filament\Forms;
@@ -20,9 +21,11 @@ class HowWeWorkResource extends Resource
     protected static ?string $modelLabel = 'Этап работы';
     protected static ?string $pluralModelLabel = 'Этапы работы';
 
-    public static function canAccess(): bool
+    use AuthorizesWithPermissions;
+
+    protected static function permissionPrefix(): string
     {
-        return auth()->user()?->can('we-work.view') ?? false;
+        return 'we-work';
     }
 
     public static function form(Form $form): Form

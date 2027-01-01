@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Concerns\AuthorizesWithPermissions;
 use App\Filament\Resources\AboutStudioResource\Pages;
 use App\Models\AboutStudio;
 use Filament\Forms;
@@ -22,9 +23,11 @@ class AboutStudioResource extends Resource
     protected static ?string $modelLabel = 'О студии';
     protected static ?string $pluralModelLabel = 'О студии';
 
-    public static function canAccess(): bool
+    use AuthorizesWithPermissions;
+
+    protected static function permissionPrefix(): string
     {
-        return auth()->user()?->can('about-studio.view') ?? false;
+        return 'about-studio';
     }
 
     public static function form(Form $form): Form

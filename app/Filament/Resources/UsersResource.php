@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use Illuminate\Database\Eloquent\Model;
 use App\Filament\Resources\UsersResource\Pages;
 use App\Models\User;
 use Filament\Forms\Components\Select;
@@ -26,6 +27,43 @@ class UsersResource extends Resource
     public static function canAccess(): bool
     {
         return auth()->user()?->can('user.view') ?? false;
+    }
+
+    public static function canCreate(): bool
+    {
+        return auth()->user()?->can('user.create') ?? false;
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return self::canManage($record, 'user.edit');
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return self::canManage($record, 'user.delete');
+    }
+
+    /**
+     * Same rule as the table actions: a superadmin manages everyone but
+     * themselves; others need the permission and may not touch superadmins,
+     * themselves or other user managers.
+     */
+    protected static function canManage(Model $record, string $permission): bool
+    {
+        $user = auth()->user();
+
+        if (! $user || $record->getKey() === $user->getKey()) {
+            return false;
+        }
+
+        if ($user->hasRole('superadmin')) {
+            return true;
+        }
+
+        return $user->can($permission)
+            && ! $record->hasRole('superadmin')
+            && ! self::hasMatchingRoles($record);
     }
 
     public static function form(Form $form): Form
