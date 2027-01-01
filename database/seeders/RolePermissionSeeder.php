@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\{Role, Permission};
 use App\Models\User;
+use Illuminate\Support\Str;
 
 /**
  * Class RolePermissionSeeder
@@ -88,10 +89,10 @@ class RolePermissionSeeder extends Seeder
             */
             'users_by_role' => [
                 'superadmin' => [
-                    ['name' => 'Super Admin', 'email' => 'admin@iqbolshoh.uz', 'password' => bcrypt('IQBOLSHOH')],
+                    ['name' => 'Super Admin', 'email' => 'admin@iqbolshoh.uz', 'password' => $this->seedPassword('SEED_ADMIN_PASSWORD', 'admin@iqbolshoh.uz')],
                 ],
                 'user' => [
-                    ['name' => 'Simple User', 'email' => 'user@iqbolshoh.uz', 'password' => bcrypt('IQBOLSHOH')],
+                    ['name' => 'Simple User', 'email' => 'user@iqbolshoh.uz', 'password' => $this->seedPassword('SEED_USER_PASSWORD', 'user@iqbolshoh.uz')],
                 ],
             ],
         ];
@@ -148,5 +149,21 @@ class RolePermissionSeeder extends Seeder
         |
         */
         $this->command->info('Permissions, roles, and users seeded successfully!');
+    }
+
+    /**
+     * Reads a seed password from the environment. When it is empty, a random
+     * one is generated and printed once, so no password lives in the code.
+     */
+    private function seedPassword(string $envKey, string $email): string
+    {
+        $password = (string) env($envKey, '');
+
+        if ($password === '') {
+            $password = Str::password(16, symbols: false);
+            $this->command?->warn("{$envKey} is empty: generated password for {$email}: {$password}");
+        }
+
+        return $password;
     }
 }

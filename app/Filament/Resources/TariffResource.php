@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Concerns\AuthorizesWithPermissions;
 use App\Filament\Resources\TariffResource\Pages;
 use App\Models\Tariff;
 use Filament\Forms;
@@ -22,9 +23,11 @@ class TariffResource extends Resource
     protected static ?string $pluralModelLabel = 'Тарифы';
     protected static ?string $modelLabel = 'Тариф';
 
-    public static function canAccess(): bool
+    use AuthorizesWithPermissions;
+
+    protected static function permissionPrefix(): string
     {
-        return auth()->user()?->can('tariff.view') ?? false;
+        return 'tariff';
     }
 
     public static function form(Form $form): Form

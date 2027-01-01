@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Concerns\AuthorizesWithPermissions;
 use App\Filament\Resources\ConsultationResource\Pages;
 use App\Models\Consultation;
 use Filament\Forms\Form;
@@ -25,9 +26,11 @@ class ConsultationResource extends Resource
     protected static ?string $pluralModelLabel = 'Консультации';
     protected static ?string $modelLabel = 'Консультация';
 
-    public static function canAccess(): bool
+    use AuthorizesWithPermissions;
+
+    protected static function permissionPrefix(): string
     {
-        return auth()->user()?->can('consultation.view') ?? false;
+        return 'consultation';
     }
 
     public static function form(Form $form): Form
@@ -81,7 +84,7 @@ class ConsultationResource extends Resource
                         $record->save();
                     })
                     ->visible(fn(Consultation $record) => $record->status !== 'read' && auth()->user()?->can('consultation.read')),
-                Tables\Actions\ViewAction::make()->label('Просмотреть')->visible(fn() => auth()->user()?->can('consultation.edit')),
+                Tables\Actions\ViewAction::make()->label('Просмотреть')->visible(fn() => auth()->user()?->can('consultation.view')),
                 Tables\Actions\DeleteAction::make()->label('Удалить')->visible(fn() => auth()->user()?->can('consultation.delete')),
             ])
             ->bulkActions([

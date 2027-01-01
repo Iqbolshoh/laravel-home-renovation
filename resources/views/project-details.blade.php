@@ -1566,7 +1566,7 @@
                                         try {
                                             let c = await fetch("{{ route('consultation.send') }}", {
                                                 method: "POST",
-                                                headers: { "X-CSRF-TOKEN": o },
+                                                headers: { "X-CSRF-TOKEN": o, Accept: "application/json" },
                                                 body: i
                                             }),
                                                 d = await c.json();

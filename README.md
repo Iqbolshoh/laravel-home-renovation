@@ -4,7 +4,7 @@
 
 ![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
 ![Filament](https://img.shields.io/badge/Filament-3-FDAE4B?logo=laravel&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?logo=php&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?logo=php&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 ## 📑 Table of Contents
@@ -27,9 +27,10 @@
 - 💰 **Price packages** — four tariffs with a price per m² (in roubles, the site is in Russian) and a popup with each package's contents.
 - 📩 **Free consultation popup** — name, email and phone, with a phone mask and SweetAlert2 messages.
 - 📝 **Contact form** — name, phone, email and message, validated in the browser and on the server.
-- 🤖 **Telegram notifications** — every new consultation or message is sent to the chat IDs listed in the admin panel.
+- 🤖 **Telegram notifications** — every new consultation or message is sent to the chat IDs listed in the admin panel (user input is escaped; a Telegram outage never breaks the form).
+- 🚦 **Rate limiting** — each form accepts 5 requests per minute per visitor.
 - 🛡️ **Filament 3 admin panel** — edit every section of the site, upload project photos, read and mark consultations and messages, manage contacts and social links.
-- 👥 **Roles and permissions** — Spatie Laravel Permission with a `superadmin` and a read-only `user` role; superadmins manage users and roles.
+- 👥 **Roles and permissions** — Spatie Laravel Permission with a `superadmin` and a read-only `user` role; every create, edit and delete page checks its permission, and superadmins manage users and roles.
 - 🔐 **Sessions and profile** — see active sessions, sign out a device, change your name, email and password.
 - 📱 **Responsive** — the site and the admin panel both work on phones.
 
@@ -80,6 +81,8 @@
 | ![Users](./screenshots/admin-users.webp) | ![Roles](./screenshots/admin-roles.webp) |
 | **Edit a role** | **Sessions** |
 | ![Edit role](./screenshots/admin-role-edit.webp) | ![Sessions](./screenshots/admin-sessions.webp) |
+| **Read-only user: no create, edit or delete** | **Read-only user opening a create page** |
+| ![Read-only projects](./screenshots/admin-readonly-projects.webp) | ![403 Forbidden](./screenshots/admin-readonly-forbidden.webp) |
 
 ### 📱 Mobile
 
@@ -108,7 +111,7 @@
 
 ### Requirements
 
-- PHP **8.2+** with the usual Laravel extensions
+- PHP **8.3+** with the usual Laravel extensions
 - Composer
 - Node.js **20+** and npm
 - MySQL / MariaDB or SQLite
@@ -128,7 +131,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Set your database in `.env` (or use SQLite with `DB_CONNECTION=sqlite`). Then create the tables with demo content, link the storage folder (project photos live in `storage/app/public`) and build the assets:
+Set your database in `.env` (or use SQLite with `DB_CONNECTION=sqlite`) and, if you like, the demo passwords `SEED_ADMIN_PASSWORD` and `SEED_USER_PASSWORD`. Then create the tables with demo content, link the storage folder (project photos live in `storage/app/public`) and build the assets:
 
 ```bash
 php artisan migrate --seed
@@ -152,7 +155,7 @@ Open <http://localhost:8000> for the site and <http://localhost:8000/admin> for 
 | Superadmin | `admin@iqbolshoh.uz` |
 | Read-only user | `user@iqbolshoh.uz` |
 
-The passwords are set in `database/seeders/RolePermissionSeeder.php`. Change them before you put the site on a public server.
+The passwords come from `SEED_ADMIN_PASSWORD` and `SEED_USER_PASSWORD` in `.env`. If they are empty, `php artisan db:seed` generates random ones and prints them once. Only users with a role can open the admin panel.
 
 ### 🧪 Tests
 
@@ -167,6 +170,7 @@ php artisan test
 | `APP_NAME` | Site name shown in titles, the footer and the admin panel |
 | `APP_URL` | Used for image URLs and for the admin links in Telegram messages |
 | `TELEGRAM_BOT_TOKEN` | Bot token from [@BotFather](https://t.me/BotFather); leave it empty to turn notifications off |
+| `SEED_ADMIN_PASSWORD`, `SEED_USER_PASSWORD` | Passwords of the seeded demo accounts; empty means random ones printed by the seeder |
 
 Add the Telegram chat IDs that should receive new requests in **Admin → Messages → Notifications**.
 
@@ -178,8 +182,10 @@ laravel-home-renovation/
 │   ├── Filament/
 │   │   ├── Pages/             # Dashboard and Profile
 │   │   └── Resources/         # Projects, tariffs, consultations, messages, contacts, users, roles…
+│   ├── Filament/Concerns/     # AuthorizesWithPermissions: create/edit/delete checks
 │   ├── Http/Controllers/      # Home, projects, consultation and message forms
-│   └── Models/                # Project, ProjectImage, Tariff, Consultation, Message, Contact…
+│   ├── Models/                # Project, ProjectImage, Tariff, Consultation, Message, Contact…
+│   └── Services/              # TelegramNotifier
 ├── database/
 │   ├── migrations/
 │   └── seeders/               # Demo content, roles, permissions and users
@@ -188,7 +194,8 @@ laravel-home-renovation/
 ├── resources/views/           # home, projects and project-details Blade pages
 ├── routes/web.php             # Public routes (the admin panel registers its own)
 ├── screenshots/               # Images used in this README
-└── storage/app/public/        # Demo photos and icons
+├── storage/app/public/        # Demo photos and icons
+└── tests/Feature/             # Pages, forms, Telegram and admin access tests
 ```
 
 ## 🛠 Tech Stack
@@ -201,7 +208,7 @@ laravel-home-renovation/
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Telegram](https://img.shields.io/badge/Telegram_Bot_API-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
 
-- **Backend:** Laravel 12, PHP 8.2+, Filament 3, Spatie Laravel Permission
+- **Backend:** Laravel 12, PHP 8.3+, Filament 3, Spatie Laravel Permission
 - **Frontend:** Blade, Tilda-based layout CSS/JS, Tailwind CSS, jQuery, SweetAlert2
 - **Notifications:** Telegram Bot API over Laravel's HTTP client
 

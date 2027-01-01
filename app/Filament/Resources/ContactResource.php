@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Concerns\AuthorizesWithPermissions;
 use App\Filament\Resources\ContactResource\Pages;
 use App\Models\Contact;
 use Filament\Forms;
@@ -21,9 +22,11 @@ class ContactResource extends Resource
     protected static ?string $pluralModelLabel = 'Контакты';
     protected static ?string $modelLabel = 'Контакт';
 
-    public static function canAccess(): bool
+    use AuthorizesWithPermissions;
+
+    protected static function permissionPrefix(): string
     {
-        return auth()->user()?->can('contact.view') ?? false;
+        return 'contact';
     }
 
     public static function form(Form $form): Form
